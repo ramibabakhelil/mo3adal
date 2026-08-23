@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحفيز المشاركين على إنتاج محتوى رقمي كشفي هادف</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* === متغيرات الألوان والتحكم بالحجم — الوضع الداكن افتراضي === */
+        :root {
+            --scale-factor: 1;
+            --grid-brightness: 1;
+            
+            /* اللون الرئيسي الديناميكي (يمكن تغييره من الإعدادات) */
+            --accent: #00ff88;
+            --accent-rgb: 0, 255, 136;
+            
+            /* اللون الثانوي الديناميكي (يمكن تغييره من الإعدادات) */
+            --gold: #d4af37;
+            --gold-rgb: 212, 175, 55;
+            
+            --bg-base: #0f1219;
+            --bg-slide: rgba(15, 18, 25, 0.75);
+            --bg-card: rgba(18, 26, 42, 0.85);
+            --bg-card-hover: rgba(24, 36, 58, 0.95);
+            --bg-badge: rgba(var(--accent-rgb), 0.12);
+            --bg-highlight: rgba(var(--accent-rgb), 0.08);
+            --bg-stat: rgba(var(--accent-rgb), 0.08);
+            --bg-col-block: rgba(18, 26, 42, 0.8);
+            --bg-list-item: rgba(18, 26, 42, 0.75);
+            --text-primary: #e6edf3;
+            --text-secondary: #9da7b3;
+            --text-heading: #ffffff;
+            --text-muted: #788494;
+            
+            --accent-dim: rgba(var(--accent-rgb), 0.18);
+            --accent-border: rgba(var(--accent-rgb), 0.3);
+            --gold-dim: rgba(var(--gold-rgb), 0.18);
+            --gold-border: rgba(var(--gold-rgb), 0.35);
+            --border: rgba(var(--accent-rgb), 0.15);
+            --border-card: rgba(var(--accent-rgb), 0.2);
+            --shadow: rgba(0, 0, 0, 0.7);
+            --nav-bg: rgba(15, 18, 25, 0.95);
+            --nav-dot-bg: rgba(var(--accent-rgb), 0.35);
+            --nav-text: rgba(255, 255, 255, 0.6);
+            --card-glow-hover: 0 0 35px rgba(var(--accent-rgb), 0.25);
+            --grid-opacity: 1;
+            --index-hover-bg: linear-gradient(135deg, rgba(var(--accent-rgb),0.12), rgba(var(--gold-rgb),0.08));
+            --li-icon-bg: rgba(var(--accent-rgb), 0.15);
+            --progress-bar: linear-gradient(90deg, var(--accent), var(--accent));
+            
+            /* ضبابية الخلفية الديناميكية */
+            --slide-blur: 2px;
+            --card-blur: 8px;
+            --nav-blur: 14px;
+        }
+
+        /* === متغيرات الوضع الفاتح === */
+        body.light-mode {
+            --bg-base: #FDF8EF;
+            --bg-slide: #FDF8EF;
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #FFFFFF;
+            --bg-badge: rgba(var(--accent-rgb), 0.12);
+            --bg-highlight: rgba(var(--gold-rgb), 0.1);
+            --bg-stat: linear-gradient(135deg, #0D3B1E, #0A2F16);
+            --bg-col-block: #FFFFFF;
+            --bg-list-item: #FFFFFF;
+            --text-primary: #2C1810;
+            --text-secondary: #5C3D2E;
+            --text-heading: #0D3B1E;
+            --text-muted: #8B6F5E;
+            --accent-dim: rgba(var(--accent-rgb), 0.12);
+            --accent-border: rgba(0, 0, 0, 0.12);
+            --gold-dim: rgba(var(--gold-rgb), 0.12);
+            --gold-border: rgba(var(--gold-rgb), 0.3);
+            --border: rgba(0, 0, 0, 0.08);
+            --border-card: rgba(0, 0, 0, 0.1);
+            --shadow: rgba(13, 59, 30, 0.12);
+            --nav-bg: rgba(13, 59, 30, 0.95);
+            --nav-dot-bg: rgba(var(--gold-rgb), 0.35);
+            --nav-text: rgba(255, 255, 255, 0.6);
+            --card-glow-hover: 0 8px 30px rgba(13, 59, 30, 0.18);
+            --grid-opacity: 0;
+            --index-hover-bg: linear-gradient(135deg, #E8F5E9, rgba(var(--gold-rgb),0.08));
+            --li-icon-bg: #E8F5E9;
+            --progress-bar: linear-gradient(90deg, var(--accent), #2E8B57);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-base);
+            color: var(--text-primary);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            transition: background 0.5s, color 0.5s;
+            cursor: default;
+        }
+
+        /* === صور الشرائح === */
+        .slide-image-container {
+            margin: 20px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--accent-border);
+            box-shadow: 0 4px 20px var(--shadow);
+            max-height: 250px;
+            width: 100%;
+        }
+
+        .slide-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .slide-image-container:hover .slide-image {
+            transform: scale(1.03);
+        }
+
+        /* === صور كبيرة على يسار الشرائح === */
+        .slide:has(.slide-image-container) .slide-inner {
+            max-width: none;
+            padding-left: calc(34vw + 60px);
+            padding-right: 60px;
+        }
+
+        .slide:has(.slide-image-container) .slide-image-container {
+            position: fixed;
+            left: 24px;
+            top: 24px;
+            width: 32vw;
+            height: calc(100vh - 100px);
+            max-height: none;
+            margin: 0;
+            border-radius: 16px;
+            z-index: 3;
+        }
+
+        .slide:has(.slide-image-container) .slide-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* === الماوس المضيء === */
+        .cursor-glow {
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(var(--accent-rgb), 0.45) 0%, rgba(var(--accent-rgb), 0.18) 35%, rgba(var(--accent-rgb), 0.05) 60%, transparent 75%);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            transition: transform 0.04s ease-out, opacity 0.3s ease;
+            mix-blend-mode: screen;
+            filter: blur(10px);
+        }
+
+        .cursor-glow.disabled {
+            display: none !important;
+        }
+
+        body.light-mode .cursor-glow {
+            background: radial-gradient(circle, rgba(var(--accent-rgb), 0.25) 0%, transparent 70%);
+            mix-blend-mode: normal;
+        }
+
+        /* === خلفية الشبكة === */
+        #neonCanvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            opacity: calc(var(--grid-opacity) * var(--grid-brightness));
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .vignette {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: radial-gradient(ellipse at center, transparent 30%, rgba(15, 18, 25, 0.6) 100%);
+            opacity: var(--grid-opacity);
+            transition: opacity 0.6s ease;
+        }
+
+        body.light-mode .vignette { background: none; }
+
+        /* === زر تبديل المظهر === */
+        .theme-toggle {
+            position: fixed;
+            top: 22px;
+            right: 22px;
+            z-index: 300;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1.5px solid var(--accent-border);
+            background: var(--bg-card);
+            backdrop-filter: blur(var(--card-blur));
+            -webkit-backdrop-filter: blur(var(--card-blur));
+            color: var(--accent);
+            font-size: 17px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 12px var(--shadow);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            box-shadow: var(--card-glow-hover);
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        /* === زر الإعدادات === */
+        .settings-toggle {
+            position: fixed;
+            bottom: 75px;
+            right: 22px;
+            z-index: 300;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1.5px solid var(--accent);
+            background: rgba(15, 18, 25, 0.85);
+            color: var(--accent);
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.25);
+        }
+
+        .settings-toggle:hover {
+            transform: scale(1.1) rotate(45deg);
+            box-shadow: 0 0 25px rgba(var(--accent-rgb), 0.5);
+            background: var(--accent);
+            color: #0f1219;
+        }
+
+        /* === نافذة الإعدادات === */
+        .controls-widget {
+            position: fixed;
+            bottom: 138px;
+            right: 22px;
+            z-index: 300;
+            background: rgba(15, 18, 25, 0.65);
+            border: 1.5px solid var(--accent-border);
+            padding: 18px 22px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            backdrop-filter: blur(var(--nav-blur));
+            -webkit-backdrop-filter: blur(var(--nav-blur));
+            box-shadow: 0 4px 25px var(--shadow);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            min-width: 270px;
+        }
+
+        body.light-mode .controls-widget {
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .controls-widget.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .control-group label {
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .control-group i {
+            color: var(--accent);
+            font-size: 16px;
+        }
+
+        /* مفاتيح التبديل On/Off */
+        .toggle-btn {
+            background: var(--accent-dim);
+            border: 1px solid var(--accent-border);
+            color: var(--text-primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .toggle-btn.active {
+            background: var(--accent);
+            color: #0f1219;
+            box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.4);
+        }
+
+        /* محدد الألوان */
+        .color-picker-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-picker-wrapper input[type="color"] {
+            -webkit-appearance: none;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .color-picker-wrapper input[type="color"]::-webkit-color-swatch-wrapper {
+            padding: 0;
+        }
+
+        .color-picker-wrapper input[type="color"]::-webkit-color-swatch {
+            border: 2px solid var(--accent-border);
+            border-radius: 50%;
+        }
+
+        #secondaryColorPicker::-webkit-color-swatch {
+            border-color: var(--gold-border);
+        }
+
+        .control-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 120px;
+            height: 8px;
+            border-radius: 4px;
+            background: var(--accent-dim);
+            outline: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .control-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--accent);
+            transition: transform 0.2s;
+        }
+
+        .control-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .control-divider {
+            height: 1px;
+            width: 100%;
+            background: var(--accent-border);
+        }
+
+        /* === نظام الشرائح === */
+        .slides-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-slide);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.65s, background 0.5s;
+            overflow-y: auto;
+            backdrop-filter: blur(var(--slide-blur));
+        }
+
+        .slide.active { opacity: 1; visibility: visible; }
+
+        .slide-inner {
+            width: 100%;
+            max-width: 1100px;
+            padding: 40px 60px 90px;
+            position: relative;
+        }
+
+        /* === شريط التنقل === */
+        .nav-bar {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 13px 24px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(var(--nav-blur));
+            -webkit-backdrop-filter: blur(var(--nav-blur));
+            border-top: 1px solid var(--border);
+            transition: background 0.5s, border-color 0.5s;
+        }
+
+        .nav-btn {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            border: 1.5px solid var(--accent-border);
+            background: transparent;
+            color: var(--accent);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--accent);
+            color: var(--bg-base);
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.2;
+            cursor: default;
+            transform: none;
+            background: transparent;
+            color: var(--accent);
+        }
+
+        .nav-dots { display: flex; gap: 7px; align-items: center; }
+
+        .nav-dot {
+            width: 9px; height: 9px;
+            border-radius: 50%;
+            background: var(--nav-dot-bg);
+            cursor: pointer;
+            transition: all 0.4s;
+            border: none;
+        }
+
+        .nav-dot.active {
+            background: var(--accent);
+            width: 26px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.6);
+        }
+
+        .page-indicator {
+            color: var(--nav-text);
+            font-size: 12px;
+            font-weight: 300;
+            min-width: 44px;
+            text-align: center;
+            font-family: 'Cairo', sans-serif;
+            transition: color 0.5s;
+        }
+
+        /* === الصفحة 1: العنوان === */
+        .slide-title {
+            background: rgba(15, 18, 25, 0.75);
+        }
+
+        body.light-mode .slide-title {
+            background: linear-gradient(160deg, #0D3B1E 0%, #0A2F16 45%, #143D22 100%);
+        }
+
+        .title-content { text-align: center; position: relative; z-index: 2; }
+
+        .title-emblem {
+            width: calc(95px * var(--scale-factor)); 
+            height: calc(95px * var(--scale-factor));
+            margin: 0 auto 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: width 0.2s ease, height 0.2s ease;
+        }
+
+        .device-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 16px rgba(var(--accent-rgb), 0.6));
+        }
+
+        .title-divider-top {
+            width: calc(70px * var(--scale-factor)); 
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 0 auto 28px;
+        }
+
+        .title-main {
+            font-family: 'Amiri', serif;
+            font-size: calc(clamp(26px, 3.8vw, 46px) * var(--scale-factor));
+            font-weight: 700;
+            color: var(--text-heading);
+            line-height: 1.65;
+            margin-bottom: 18px;
+            transition: font-size 0.2s ease;
+        }
+
+        .title-main .highlight { color: var(--gold); }
+
+        .title-divider-bottom {
+            width: calc(110px * var(--scale-factor)); 
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(var(--gold-rgb), 0.6), transparent);
+            margin: 24px auto;
+        }
+
+        .title-sub {
+            font-size: calc(15px * var(--scale-factor));
+            color: var(--text-secondary);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            transition: font-size 0.2s ease;
+        }
+
+        .title-ornament {
+            position: absolute;
+            opacity: 0.06;
+            pointer-events: none;
+            color: var(--accent);
+        }
+
+        .ornament-1 { top: 50px; right: 50px; font-size: calc(170px * var(--scale-factor)); transform: rotate(-12deg); }
+        .ornament-2 { bottom: 90px; left: 70px; font-size: calc(130px * var(--scale-factor)); color: var(--gold); transform: rotate(8deg); }
+
+        /* جزيئات طافية */
+        .floating-particles {
+            position: absolute; inset: 0;
+            overflow: hidden; pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: calc(4px * var(--scale-factor)); 
+            height: calc(4px * var(--scale-factor));
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0;
+            box-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 0; transform: translateY(100vh) scale(0.3); }
+            15% { opacity: 0.95; }
+            85% { opacity: 0.7; }
+            100% { opacity: 0; transform: translateY(-10vh) scale(1.2); }
+        }
+
+        /* === الصفحة 2: الفهرس === */
+        .index-header { text-align: center; margin-bottom: 44px; }
+
+        .index-header h2 {
+            font-family: 'Amiri', serif;
+            font-size: calc(36px * var(--scale-factor));
+            color: var(--text-heading);
+            font-weight: 700;
+            transition: color 0.5s, font-size 0.2s ease;
+        }
+
+        .index-header::after {
+            content: '';
+            display: block;
+            width: calc(50px * var(--scale-factor)); height: 3px;
+            background: var(--gold);
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        .index-list {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 5px;
+            max-width: 640px; margin: 0 auto;
+        }
+
+        .index-item {
+            display: flex; align-items: center; gap: 18px;
+            padding: 14px 22px;
+            border-radius: 10px;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative; overflow: hidden;
+            background: transparent;
+        }
+
+        .index-item::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: var(--index-hover-bg);
+            opacity: 0; transition: opacity 0.35s;
+            border-radius: 10px;
+        }
+
+        .index-item:hover::before { opacity: 1; }
+        .index-item:hover { transform: translateX(-5px); }
+
+        .index-num {
+            width: calc(36px * var(--scale-factor)); 
+            height: calc(36px * var(--scale-factor));
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), rgba(var(--accent-rgb), 0.7));
+            color: var(--bg-base);
+            display: flex; align-items: center; justify-content: center;
+            font-size: calc(13px * var(--scale-factor)); font-weight: 700;
+            flex-shrink: 0;
+            position: relative; z-index: 1;
+            transition: background 0.5s, color 0.5s, width 0.2s, height 0.2s, font-size 0.2s;
+        }
+
+        .index-text {
+            font-size: calc(16px * var(--scale-factor)); font-weight: 500;
+            color: var(--text-primary);
+            position: relative; z-index: 1;
+            transition: color 0.5s, font-size 0.2s ease;
+        }
+
+        .index-line {
+            flex: 1; height: 1px;
+            background: linear-gradient(90deg, var(--accent-border), transparent);
+            position: relative; z-index: 1;
+            transition: background 0.5s;
+        }
+
+        /* === الصفحة 3: المقدمة === */
+        .intro-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--bg-badge);
+            border: 1px solid var(--accent-border);
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-size: calc(12px * var(--scale-factor));
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 24px;
+            transition: all 0.5s, font-size 0.2s ease;
+        }
+
+        .intro-badge i { color: var(--gold); }
+
+        .intro-title {
+            font-family: 'Amiri', serif;
+            font-size: calc(34px * var(--scale-factor));
+            color: var(--text-heading);
+            font-weight: 700;
+            margin-bottom: 24px;
+            line-height: 1.5;
+            transition: color 0.5s, font-size 0.2s ease;
+        }
+
+        .intro-body {
+            font-size: calc(16.5px * var(--scale-factor)); line-height: 2.1;
+            color: var(--text-secondary);
+            text-align: justify;
+            max-width: 880px;
+            transition: color 0.5s, font-size 0.2s ease;
+        }
+
+        .intro-body .accent { color: var(--accent); font-weight: 700; }
+        .intro-body .gold-accent { color: var(--gold); font-weight: 700; }
+
+        .intro-decor {
+            position: absolute;
+            left: -20px; top: 30px;
+            width: 4px; height: 110px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            border-radius: 2px;
+        }
+
+        /* === صفحات العرض === */
+        .section-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: var(--bg-badge);
+            color: var(--accent);
+            font-size: calc(11px * var(--scale-factor)); font-weight: 700;
+            padding: 5px 14px; border-radius: 6px;
+            margin-bottom: 14px;
+            transition: all 0.5s, font-size 0.2s ease;
+        }
+
+        .content-section-title {
+            font-family: 'Amiri', serif;
+            font-size: calc(26px * var(--scale-factor));
+            color: var(--text-heading);
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex; align-items: center; gap: 12px;
+            transition: color 0.5s, font-size 0.2s ease;
+        }
+
+        .icon-box {
+            width: calc(42px * var(--scale-factor)); 
+            height: calc(42px * var(--scale-factor));
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), rgba(var(--accent-rgb), 0.6));
+            display: flex; align-items: center; justify-content: center;
+            color: var(--bg-base);
+            font-size: calc(16px * var(--scale-factor)); flex-shrink: 0;
+            transition: background 0.5s, width 0.2s, height 0.2s, font-size 0.2s;
+        }
+
+        .content-text {
+            font-size: calc(15px * var(--scale-factor)); line-height: 2;
+            color: var(--text-secondary);
+            text-align: justify;
+            margin-bottom: 18px;
+            transition: color 0.5s, font-size 0.2s ease;
+        }
+
+        .content-text .accent { color: var(--accent); font-weight: 700; }
+        .content-text .gold { color: var(--gold); font-weight: 700; }
+
+        /* بطاقات */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 14px; margin: 22px 0;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 22px;
+            border: 1px solid var(--border-card);
+            box-shadow: 0 2px 14px var(--shadow);
+            transition: all 0.35s;
+            position: relative; overflow: hidden;
+            backdrop-filter: blur(var(--card-blur));
+        }
+
+        .card::before {
+            content: '';
+            position: absolute; top: 0; right: 0;
+            width: 3px; height: 100%;
+            background: linear-gradient(to bottom, var(--accent), var(--gold));
+            border-radius: 0 3px 3px 0;
+            opacity: 0; transition: opacity 0.35s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--card-glow-hover);
+            border-color: rgba(var(--accent-rgb), 0.35);
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        .card-icon {
+            width: calc(40px * var(--scale-factor)); 
+            height: calc(40px * var(--scale-factor));
+            border-radius: 9px;
+            background: var(--accent-dim);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent);
+            font-size: calc(16px * var(--scale-factor)); margin-bottom: 12px;
+            transition: all 0.5s, width 0.2s, height 0.2s, font-size 0.2s;
+        }
+
+        .card-title {
+            font-size: calc(15px * var(--scale-factor)); font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 7px;
+            transition: color 0.5s, font-size 0.2s ease;
+        }
+
+        .card-desc {
+            font-size: calc(13.5px * var(--scale-factor)); line-height: 1.8;
+            color: var(--text-muted);
+            transition: color 0.5s, font-size 0.2s ease;
+        }
+
+        /* إحصائيات */
+        .stats-row {
+            display: flex; gap: 16px;
+            margin: 24px 0; flex-wrap: wrap;
+        }
+
+        .stat-box {
+            flex: 1; min-width: 150px;
+            background: var(--bg-stat);
+            border-radius: 12px;
+            padding: 22px 18px;
+            text-align: center;
+            position: relative; overflow: hidden;
+            border: 1px solid var(--accent-border);
+            transition: all 0.5s;
+        }
+
+        body.light-mode .stat-box {
+            background: linear-gradient(135deg, #0D3B1E, #0A2F16);
+        }
+
+        .stat-box::after {
+            content: '';
+            position: absolute; top: -50%; right: -50%;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(var(--accent-rgb), 0.12), transparent);
+            pointer-events: none;
+        }
+
+        .stat-number {
+            font-size: calc(30px * var(--scale-factor)); font-weight: 900;
+            color: var(--gold);
+            line-height: 1; margin-bottom: 5px;
+            transition: font-size 0.2s ease;
+        }
+
+        .stat-label {
+            font-size: calc(11px * var(--scale-factor));
+            color: rgba(255,255,255,0.65);
+            font-weight: 300;
+            transition: font-size 0.2s ease;
+        }
+
+        /* قوائم */
+        .styled-list {
+            list-style: none; margin: 14px 0;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+
+        .styled-list li {
+            display: flex; align-items: flex-start; gap: 10px;
+            font-size: calc(14px * var(--scale-factor)); line-height: 1.85;
+            color: var(--text-secondary);
+            padding: 9px 14px;
+            background: var(--bg-list-item);
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            transition: all 0.3s, font-size 0.2s ease;
+            backdrop-filter: blur(var(--card-blur));
+        }
+
+        .styled-list li:hover {
+            border-color: var(--accent-border);
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .li-icon {
+            width: calc(26px * var(--scale-factor)); 
+            height: calc(26px * var(--scale-factor));
+            border-radius: 50%;
+            background: var(--li-icon-bg);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent);
+            font-size: calc(10px * var(--scale-factor)); flex-shrink: 0;
+            margin-top: 3px;
+            transition: all 0.5s, width 0.2s, height 0.2s, font-size 0.2s;
+        }
+
+        /* عمودان */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px; margin: 18px 0;
+        }
+
+        .col-block {
+            background: var(--bg-col-block);
+            border-radius: 12px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 10px var(--shadow);
+            backdrop-filter: blur(var(--card-blur));
+            transition: all 0.5s;
+        }
+
+        .col-block-title {
+            font-size: calc(15px * var(--scale-factor)); font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 12px;
+            display: flex; align-items: center; gap: 9px;
+            transition: color 0.5s, font-size 0.2s ease;
+        }
+
+        .col-block-title i { color: var(--gold); }
+
+        /* صندوق تسليط الضوء */
+        .highlight-box {
+            background: var(--bg-highlight);
+            border-right: 3px solid var(--gold);
+            border-radius: 0 10px 10px 0;
+            padding: 18px 22px;
+            margin: 18px 0;
+            transition: all 0.5s;
+        }
+
+        .highlight-box p {
+            font-size: calc(14.5px * var(--scale-factor)); line-height: 1.9;
+            color: var(--text-secondary);
+            transition: color 0.5s, font-size 0.2s ease;
+        }
+
+        .hl-title {
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 5px;
+            font-size: calc(14.5px * var(--scale-factor));
+            transition: color 0.5s, font-size 0.2s ease;
+        }
+
+        /* شريط التقدم */
+        .slide-progress {
+            position: absolute;
+            top: 0; right: 0;
+            height: 3px;
+            background: var(--progress-bar);
+            border-radius: 0 2px 2px 0;
+            transition: width 0.5s ease, background 0.5s;
+        }
+
+        /* === الخاتمة === */
+        .slide-conclusion {
+            background: rgba(15, 18, 25, 0.85);
+        }
+
+        body.light-mode .slide-conclusion {
+            background: linear-gradient(160deg, #0D3B1E 0%, #0A2F16 50%, #143D22 100%);
+        }
+
+        .conclusion-content {
+            text-align: center;
+            position: relative; z-index: 2;
+            max-width: 780px;
+        }
+
+        .conclusion-icon {
+            width: calc(66px * var(--scale-factor)); 
+            height: calc(66px * var(--scale-factor));
+            margin: 0 auto 24px;
+            border-radius: 50%;
+            background: rgba(var(--gold-rgb), 0.12);
+            border: 2px solid rgba(var(--gold-rgb), 0.35);
+            display: flex; align-items: center; justify-content: center;
+            font-size: calc(26px * var(--scale-factor)); color: var(--gold);
+            transition: all 0.5s, width 0.2s, height 0.2s, font-size 0.2s;
+        }
+
+        .conclusion-title {
+            font-family: 'Amiri', serif;
+            font-size: calc(34px * var(--scale-factor));
+            color: var(--text-heading);
+            font-weight: 700;
+            margin-bottom: 22px;
+            transition: color 0.5s, font-size 0.2s ease;
+        }
+
+        .conclusion-text {
+            font-size: calc(16.5px * var(--scale-factor)); line-height: 2.2;
+            color: var(--text-secondary);
+            text-align: justify;
+            transition: color 0.5s, font-size 0.2s ease;
+        }
+
+        .conclusion-text .c-accent {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .conclusion-divider {
+            width: 50px; height: 2px;
+            background: var(--gold);
+            margin: 24px auto;
+            border-radius: 1px;
+        }
+
+        /* === صفحة الشكر === */
+        .slide-thanks {
+            background: rgba(15, 18, 25, 0.85);
+        }
+
+        body.light-mode .slide-thanks {
+            background: linear-gradient(160deg, #0D3B1E 0%, #0A2F16 40%, #143D22 100%);
+        }
+
+        .thanks-content { text-align: center; position: relative; z-index: 2; }
+
+        .thanks-main {
+            font-family: 'Amiri', serif;
+            font-size: calc(clamp(44px, 7vw, 76px) * var(--scale-factor));
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 14px;
+            text-shadow: 0 4px 30px rgba(var(--gold-rgb), 0.4);
+            animation: thanksPulse 3s ease-in-out infinite;
+            transition: font-size 0.2s ease;
+        }
+
+        @keyframes thanksPulse {
+            0%, 100% { text-shadow: 0 4px 30px rgba(var(--gold-rgb), 0.4); }
+            50% { text-shadow: 0 4px 50px rgba(var(--gold-rgb), 0.7); }
+        }
+
+        .thanks-sub {
+            font-size: calc(17px * var(--scale-factor));
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin-bottom: 36px;
+            transition: color 0.5s, font-size 0.2s ease;
+        }
+
+        .thanks-ornament {
+            width: 90px; height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(var(--gold-rgb), 0.6), transparent);
+            margin: 0 auto 36px;
+        }
+
+        .thanks-quote {
+            max-width: 580px; margin: 0 auto;
+            font-family: 'Amiri', serif;
+            font-size: calc(17px * var(--scale-factor));
+            color: var(--text-muted);
+            line-height: 1.9;
+            font-style: italic;
+            transition: color 0.5s, font-size 0.2s ease;
+        }
+
+        .thanks-quote::before {
+            content: '\201D';
+            font-size: calc(56px * var(--scale-factor));
+            color: var(--gold);
+            opacity: 0.4;
+            display: block;
+            line-height: 0.5;
+            margin-bottom: 8px;
+            transition: font-size 0.2s ease;
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(80px);
+        }
+
+        .glow-1 { width: 380px; height: 380px; background: rgba(var(--gold-rgb), 0.08); top: -80px; right: -80px; }
+        .glow-2 { width: 280px; height: 280px; background: rgba(var(--accent-rgb), 0.08); bottom: -40px; left: -40px; }
+        .glow-3 {
+            width: 220px; height: 220px;
+            background: rgba(var(--gold-rgb), 0.06);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: orbFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.25); }
+        }
+
+        /* === حركات الظهور === */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .slide.active .fade-in-up { opacity: 1; transform: translateY(0); }
+        .slide.active .fade-in-up:nth-child(1) { transition-delay: 0.1s; }
+        .slide.active .fade-in-up:nth-child(2) { transition-delay: 0.2s; }
+        .slide.active .fade-in-up:nth-child(3) { transition-delay: 0.3s; }
+        .slide.active .fade-in-up:nth-child(4) { transition-delay: 0.4s; }
+        .slide.active .fade-in-up:nth-child(5) { transition-delay: 0.5s; }
+        .slide.active .fade-in-up:nth-child(6) { transition-delay: 0.6s; }
+        .slide.active .fade-in-up:nth-child(7) { transition-delay: 0.7s; }
+
+        /* === شريط التمرير === */
+        .slide::-webkit-scrollbar { width: 3px; }
+        .slide::-webkit-scrollbar-track { background: transparent; }
+        .slide::-webkit-scrollbar-thumb { background: rgba(var(--accent-rgb), 0.3); border-radius: 2px; }
+
+        /* === التجاوب === */
+        @media (max-width: 768px) {
+            .slide-inner { padding: 28px 22px 80px; }
+            .two-col { grid-template-columns: 1fr; }
+            .stats-row { flex-direction: column; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .ornament-1, .ornament-2 { display: none; }
+            .title-main { font-size: calc(24px * var(--scale-factor)); }
+            .index-item { padding: 11px 14px; }
+            .nav-bar { padding: 10px 14px; gap: 8px; }
+            .theme-toggle { top: 14px; right: 14px; width: 40px; height: 40px; font-size: 15px; }
+            .cursor-glow { display: none; }
+            .settings-toggle { bottom: 65px; right: 14px; width: 44px; height: 44px; font-size: 18px; }
+            .controls-widget { bottom: 120px; right: 14px; padding: 14px 16px; gap: 12px; min-width: 240px; }
+            .control-slider { width: 90px; height: 7px; }
+        }
+
+        @media (max-width: 768px) {
+            .slide:has(.slide-image-container) .slide-inner {
+                max-width: 100%;
+                padding-left: 22px;
+                padding-right: 22px;
+            }
+
+            .slide:has(.slide-image-container) .slide-image-container {
+                position: relative;
+                left: auto;
+                top: auto;
+                width: 100%;
+                height: 250px;
+                margin: 20px 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .particle, .thanks-main, .glow-3 { animation: none !important; }
+            .fade-in-up { transition: none !important; opacity: 1 !important; transform: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ضوء الماوس المضيء -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- خلفية الشبكة النيون -->
+<canvas id="neonCanvas"></canvas>
+<div class="vignette"></div>
+
+<!-- زر تبديل المظهر -->
+<button class="theme-toggle" id="themeToggle" aria-label="تبديل المظهر">
+    <i class="fas fa-sun" id="themeIcon"></i>
+</button>
+
+<!-- زر الإعدادات -->
+<button class="settings-toggle" id="settingsToggle" aria-label="الإعدادات">
+    <i class="fas fa-cog"></i>
+</button>
+
+<!-- لوحة التحكم المنبثقة -->
+<div class="controls-widget" id="controlsWidget">
+    <!-- محدد اللون الرئيسي -->
+    <div class="control-group">
+        <label for="colorPicker"><i class="fas fa-palette"></i> اللون الرئيسي</label>
+        <div class="color-picker-wrapper">
+            <input type="color" id="colorPicker" value="#00ff88">
+        </div>
+    </div>
+
+    <!-- محدد اللون الثانوي -->
+    <div class="control-group">
+        <label for="secondaryColorPicker"><i class="fas fa-fill-drip"></i> اللون الثانوي</label>
+        <div class="color-picker-wrapper">
+            <input type="color" id="secondaryColorPicker" value="#d4af37">
+        </div>
+    </div>
+
+    <div class="control-divider"></div>
+
+    <!-- زر تشغيل/إيقاف ضوء الماوس -->
+    <div class="control-group">
+        <label><i class="fas fa-mouse-pointer"></i> إضاءة الماوس</label>
+        <button class="toggle-btn active" id="cursorToggle">
+            <i class="fas fa-power-off"></i> <span id="cursorToggleText">تفعيل</span>
+        </button>
+    </div>
+
+    <!-- زر تشغيل/إيقاف الضبابية -->
+    <div class="control-group">
+        <label><i class="fas fa-eye"></i> ضبابية الخلفية</label>
+        <button class="toggle-btn active" id="blurToggle">
+            <i class="fas fa-power-off"></i> <span id="blurToggleText">تفعيل</span>
+        </button>
+    </div>
+
+    <div class="control-divider"></div>
+
+    <!-- محدد إضاءة الشبكة -->
+    <div class="control-group">
+        <label for="gridBrightnessSlider"><i class="fas fa-border-all"></i> الشبكة</label>
+        <input type="range" id="gridBrightnessSlider" class="control-slider" min="0" max="3" step="0.1" value="1">
+    </div>
+
+    <!-- محدد حجم النص والرموز -->
+    <div class="control-group">
+        <label for="sizeSlider"><i class="fas fa-text-height"></i> الحجم</label>
+        <input type="range" id="sizeSlider" class="control-slider" min="0.7" max="1.6" step="0.02" value="1">
+    </div>
+</div>
+
+<div class="slides-container" id="slidesContainer">
+
+    <!-- ===== الصفحة 1: العنوان ===== -->
+    <div class="slide slide-title active" data-index="0">
+        <div class="floating-particles" id="particles"></div>
+        <div class="title-ornament ornament-1"><i class="fas fa-compass"></i></div>
+        <div class="title-ornament ornament-2"><i class="fas fa-campground"></i></div>
+        <div class="slide-inner">
+            <div class="title-content">
+                <div class="title-emblem fade-in-up">
+                    <svg class="device-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="20" y="15" width="60" height="42" rx="4" stroke="var(--accent)" stroke-width="2" fill="rgba(var(--accent-rgb),0.08)"/>
+                        <line x1="20" y1="50" x2="80" y2="50" stroke="var(--accent)" stroke-width="1.5"/>
+                        <path d="M40 57 L35 72 H65 L60 57" stroke="var(--accent)" stroke-width="2" fill="none"/>
+                        <rect x="30" y="72" width="40" height="4" rx="1" fill="var(--accent)"/>
+                        <rect x="68" y="28" width="18" height="34" rx="3" stroke="var(--gold)" stroke-width="2" fill="#0f1219"/>
+                        <circle cx="77" cy="58" r="1.5" fill="var(--gold)"/>
+                        <line x1="72" y1="32" x2="82" y2="32" stroke="var(--gold)" stroke-width="1"/>
+                        <polygon points="42,28 42,42 53,35" fill="var(--accent)"/>
+                    </svg>
+                </div>
+                <div class="title-divider-top fade-in-up"></div>
+                <h1 class="title-main fade-in-up">
+                    تحفيز المشاركين على إنتاج<br>
+                    <span class="highlight">محتوى رقمي كشفي هادف</span><br>
+                    بديل إيجابي ناضج
+                </h1>
+                <div class="title-divider-bottom fade-in-up"></div>
+                <p class="title-sub fade-in-up">مشروع تربوي كشفي معاصر</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== الصفحة 2: الفهرس ===== -->
+    <div class="slide" data-index="1">
+        <div class="slide-progress" style="width: 0%"></div>
+        <div class="slide-inner">
+            <div class="index-header fade-in-up"><h2>الفهرس</h2></div>
+            <ul class="index-list">
+                <li class="index-item fade-in-up" onclick="goToSlide(2)">
+                    <span class="index-num">1</span>
+                    <span class="index-text">المقدمة</span>
+                    <span class="index-line"></span>
+                </li>
+                <li class="index-item fade-in-up" onclick="goToSlide(3)">
+                    <span class="index-num">2</span>
+                    <span class="index-text">المفهوم وواقع التفاهات الرقمية</span>
+                    <span class="index-line"></span>
+                </li>
+                <li class="index-item fade-in-up" onclick="goToSlide(4)">
+                    <span class="index-num">3</span>
+                    <span class="index-text">أهمية التحفيز وآثاره الإيجابية</span>
+                    <span class="index-line"></span>
+                </li>
+                <li class="index-item fade-in-up" onclick="goToSlide(5)">
+                    <span class="index-num">4</span>
+                    <span class="index-text">استراتيجيات التحفيز ومجالات الإنتاج</span>
+                    <span class="index-line"></span>
+                </li>
+                <li class="index-item fade-in-up" onclick="goToSlide(6)">
+                    <span class="index-num">5</span>
+                    <span class="index-text">الخاتمة</span>
+                    <span class="index-line"></span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ===== الصفحة 3: المقدمة ===== -->
+    <div class="slide" data-index="2">
+        <div class="slide-progress" style="width: 0%"></div>
+        <div class="slide-inner" style="position: relative;">
+            <div class="intro-decor fade-in-up"></div>
+            <div class="intro-badge fade-in-up"><i class="fas fa-feather-alt"></i> المدخل</div>
+            <h2 class="intro-title fade-in-up">المقدمة</h2>
+            <div class="intro-body fade-in-up">
+                <p>
+                    أمام طوفان المحتوى السطحي، تبرز ضرورة توظيف <span class="accent">المنصات الرقمية</span> لخدمة الرسالة الكشفية. إن تحفيز الشباب لإنتاج <span class="gold-accent">محتوى هادف</span> يحولهم من مستهلكين سلبات إلى صنّاع أثر إيجابي يواجهون به التفاهة الرقمية.
+                </p>
+            </div>
+            <div class="slide-image-container fade-in-up">
+                <img src="assets/photos/photo1.png" alt="إنتاج محتوى رقمي كشفي" class="slide-image">
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== الصفحة 4: العرض — الجزء الأول ===== -->
+    <div class="slide" data-index="3">
+        <div class="slide-progress" style="width: 33%"></div>
+        <div class="slide-inner">
+            <div class="section-badge fade-in-up"><i class="fas fa-bookmark"></i> العرض — الجزء الأول</div>
+
+            <div class="content-section-title fade-in-up">
+                <span class="icon-box"><i class="fas fa-bullseye"></i></span>
+                المفهوم وواقع التفاهات الرقمية
+            </div>
+            <p class="content-text fade-in-up">
+                المحتوى الكشفي الهادف هو كل إنتاج يرتكز على <span class="accent">القيم التربوية</span> بمسؤولية وجودة عالية. يهدف لمواجهة التفاهة الرقمية التي تهدد البناء الفكري والأخلاقي للشباب.
+            </p>
+
+            <div class="slide-image-container fade-in-up">
+                <img src="assets/photos/photo2.png" alt="صناعة المحتوى الرقمي" class="slide-image">
+            </div>
+
+            <div class="highlight-box fade-in-up">
+                <p class="hl-title"><i class="fas fa-lightbulb" style="color: var(--gold); margin-left: 6px;"></i> الجوهر</p>
+                <p>يرتكز المحتوى الهادف على: <span class="accent">الأصالة</span>، <span class="accent">القيم الكشفية</span>، و<span class="accent">التأثير الإيجابي</span>.</p>
+            </div>
+
+            <div class="stats-row fade-in-up">
+                <div class="stat-box">
+                    <div class="stat-number">72%</div>
+                    <div class="stat-label">محتوى ترفيهي سطحي</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">5.7</div>
+                    <div class="stat-label">ساعات يومياً أمام الشاشات</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">83%</div>
+                    <div class="stat-label">يتعرضون لمحتوى سلبي</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== الصفحة 5: العرض — الجزء الثاني ===== -->
+    <div class="slide" data-index="4">
+        <div class="slide-progress" style="width: 66%"></div>
+        <div class="slide-inner">
+            <div class="section-badge fade-in-up"><i class="fas fa-bookmark"></i> العرض — الجزء الثاني</div>
+
+            <div class="content-section-title fade-in-up">
+                <span class="icon-box"><i class="fas fa-star"></i></span>
+                أهمية التحفيز وآثاره
+            </div>
+
+            <div class="cards-grid fade-in-up">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="card-title">تعزيز الهوية</div>
+                    <div class="card-desc">ترسيخ الانتماء للقيم الكشفية بتعبير رقمي مبتكر.</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-brain"></i></div>
+                    <div class="card-title">التفكير النقدي</div>
+                    <div class="card-desc">تمييز المحتوى الهادف وتجنب السطحية.</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-users"></i></div>
+                    <div class="card-title">مجتمع إيجابي</div>
+                    <div class="card-desc">بناء بيئة رقمية ملهمة تنشر القدوة الحسنة.</div>
+                </div>
+            </div>
+
+            <div class="two-col fade-in-up">
+                <div class="col-block">
+                    <div class="col-block-title"><i class="fas fa-check-circle"></i> فوائد تقنية</div>
+                    <ul class="styled-list">
+                        <li><span class="li-icon"><i class="fas fa-arrow-left"></i></span> مهارات إنتاج وتواصل حديثة</li>
+                        <li><span class="li-icon"><i class="fas fa-arrow-left"></i></span> تعزيز الثقة والروح القيادية</li>
+                    </ul>
+                </div>
+                <div class="col-block">
+                    <div class="col-block-title"><i class="fas fa-trophy"></i> مكافآت معنوية</div>
+                    <ul class="styled-list">
+                        <li><span class="li-icon"><i class="fas fa-arrow-left"></i></span> التتقدير القيادي والأثر الملموس</li>
+                        <li><span class="li-icon"><i class="fas fa-arrow-left"></i></span> بناء سيرة رقمية متميزة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== الصفحة 6: العرض — الجزء الثالث ===== -->
+    <div class="slide" data-index="5">
+        <div class="slide-progress" style="width: 100%"></div>
+        <div class="slide-inner">
+            <div class="section-badge fade-in-up"><i class="fas fa-bookmark"></i> العرض — الجزء الثالث</div>
+
+            <div class="content-section-title fade-in-up">
+                <span class="icon-box"><i class="fas fa-cogs"></i></span>
+                الاستراتيجيات ومجالات الإنتاج
+            </div>
+
+            <div class="slide-image-container fade-in-up">
+                <img src="assets/photos/photo3.png" alt="ورش تدريب وإنتاج مرئي" class="slide-image">
+            </div>
+
+            <div class="cards-grid fade-in-up">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-medal"></i></div>
+                    <div class="card-title">المسابقات</div>
+                    <div class="card-desc">تحديات دورية بجوائز وشهادات تقديرية.</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <div class="card-title">التدريب</div>
+                    <div class="card-desc">ورش عمل في التصوير، المونتاج والكتابة.</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-handshake"></i></div>
+                    <div class="card-title">الإرشاد</div>
+                    <div class="card-desc">توجيه مستمر وتغذية راجعة بنّاءة.</div>
+                </div>
+            </div>
+
+            <div class="two-col fade-in-up">
+                <div class="col-block">
+                    <div class="col-block-title"><i class="fas fa-video"></i> إنتاج مرئي</div>
+                    <ul class="styled-list">
+                        <li><span class="li-icon"><i class="fas fa-arrow-left"></i></span> توثيق المخيمات والمهارات الكشفية</li>
+                    </ul>
+                </div>
+                <div class="col-block">
+                    <div class="col-block-title"><i class="fas fa-pen-nib"></i> إنتاج تفاعلي</div>
+                    <ul class="styled-list">
+                        <li><span class="li-icon"><i class="fas fa-arrow-left"></i></span> بودكاست، حملات توعوية ومقالات</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== الصفحة 7: الخاتمة ===== -->
+    <div class="slide slide-conclusion" data-index="6">
+        <div class="glow-orb glow-1"></div>
+        <div class="glow-orb glow-2"></div>
+        <div class="slide-inner">
+            <div class="conclusion-content">
+                <div class="conclusion-icon fade-in-up"><i class="fas fa-flag-checkered"></i></div>
+                <h2 class="conclusion-title fade-in-up">الخاتمة</h2>
+                <div class="conclusion-divider fade-in-up"></div>
+                <div class="conclusion-text fade-in-up">
+                    <p>
+                        تحفيز الشباب لإنتاج محتوى كشفي هادف هو <span class="c-accent">استثمار تربوي ذكي</span> يصنع سفراء للقيم في الفضاء الرقمي، ويشكل خط دفاع متين ضد موجات التفاهة.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== الصفحة 8: شكراً ===== -->
+    <div class="slide slide-thanks" data-index="7">
+        <div class="glow-orb glow-1"></div>
+        <div class="glow-orb glow-2"></div>
+        <div class="glow-orb glow-3"></div>
+        <div class="floating-particles" id="particlesThanks"></div>
+        <div class="slide-inner">
+            <div class="thanks-content">
+                <div class="thanks-main fade-in-up">شكراً لحسن استماعكم</div>
+                <div class="thanks-ornament fade-in-up"></div>
+                <p class="thanks-sub fade-in-up">معاً نصنع محتوى رقمياً كشفياً يُلهم الأجيال</p>
+                <div class="thanks-quote fade-in-up">
+                    كُنْ صانعاً للفرق في كل بكسل تنشره، فكل محتوى هادف تنتجه هو لبنة في بناء وعيٍّ رقمي أفضل
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- شريط التنقل السفلي -->
+<nav class="nav-bar" aria-label="تنقل بين الصفحات">
+    <button class="nav-btn" id="btnPrev" onclick="prevSlide()" disabled aria-label="السابقة">
+        <i class="fas fa-chevron-right"></i>
+    </button>
+    <div class="nav-dots" id="navDots"></div>
+    <span class="page-indicator" id="pageIndicator">1 / 8</span>
+    <button class="nav-btn" id="btnNext" onclick="nextSlide()" aria-label="التالية">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+</nav>
+
+<script>
+    /* ==============================================
+       إصلاح زر المظهر (Dark / Light Mode)
+       ============================================== */
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    let isDark = true;
+
+    themeToggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        isDark = !isDark;
+        if (isDark) {
+            document.body.classList.remove('light-mode');
+            themeIcon.className = 'fas fa-sun';
+        } else {
+            document.body.classList.add('light-mode');
+            themeIcon.className = 'fas fa-moon';
+        }
+    });
+
+    /* ==============================================
+       نافذة الإعدادات
+       ============================================== */
+    const settingsToggle = document.getElementById('settingsToggle');
+    const controlsWidget = document.getElementById('controlsWidget');
+
+    settingsToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        controlsWidget.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!controlsWidget.contains(e.target) && !settingsToggle.contains(e.target)) {
+            controlsWidget.classList.remove('active');
+        }
+    });
+
+    /* ==============================================
+       محددات الألوان (Main & Secondary Color Selectors)
+       ============================================== */
+    const colorPicker = document.getElementById('colorPicker');
+    const secondaryColorPicker = document.getElementById('secondaryColorPicker');
+
+    function hexToRgb(hex) {
+        let c = hex.replace('#', '');
+        if (c.length === 3) c = c.split('').map(x => x + x).join('');
+        const num = parseInt(c, 16);
+        return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+    }
+
+    colorPicker.addEventListener('input', (e) => {
+        const hex = e.target.value;
+        const rgb = hexToRgb(hex);
+        document.documentElement.style.setProperty('--accent', hex);
+        document.documentElement.style.setProperty('--accent-rgb', rgb);
+    });
+
+    secondaryColorPicker.addEventListener('input', (e) => {
+        const hex = e.target.value;
+        const rgb = hexToRgb(hex);
+        document.documentElement.style.setProperty('--gold', hex);
+        document.documentElement.style.setProperty('--gold-rgb', rgb);
+    });
+
+    /* ==============================================
+       زر تشغيل/إيقاف ضوء الماوس
+       ============================================== */
+    const cursorGlow = document.getElementById('cursorGlow');
+    const cursorToggle = document.getElementById('cursorToggle');
+    const cursorToggleText = document.getElementById('cursorToggleText');
+    let isCursorEnabled = true;
+
+    document.addEventListener('mousemove', (e) => {
+        if (isCursorEnabled) {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        }
+    });
+
+    cursorToggle.addEventListener('click', () => {
+        isCursorEnabled = !isCursorEnabled;
+        if (isCursorEnabled) {
+            cursorGlow.classList.remove('disabled');
+            cursorToggle.classList.add('active');
+            cursorToggleText.textContent = 'تفعيل';
+        } else {
+            cursorGlow.classList.add('disabled');
+            cursorToggle.classList.remove('active');
+            cursorToggleText.textContent = 'إيقاف';
+        }
+    });
+
+    /* ==============================================
+       زر تشغيل/إيقاف ضبابية الخلفية (Blur)
+       ============================================== */
+    const blurToggle = document.getElementById('blurToggle');
+    const blurToggleText = document.getElementById('blurToggleText');
+    let isBlurEnabled = true;
+
+    blurToggle.addEventListener('click', () => {
+        isBlurEnabled = !isBlurEnabled;
+        if (isBlurEnabled) {
+            document.documentElement.style.setProperty('--slide-blur', '2px');
+            document.documentElement.style.setProperty('--card-blur', '8px');
+            document.documentElement.style.setProperty('--nav-blur', '14px');
+            blurToggle.classList.add('active');
+            blurToggleText.textContent = 'تفعيل';
+        } else {
+            document.documentElement.style.setProperty('--slide-blur', '0px');
+            document.documentElement.style.setProperty('--card-blur', '0px');
+            document.documentElement.style.setProperty('--nav-blur', '0px');
+            blurToggle.classList.remove('active');
+            blurToggleText.textContent = 'إيقاف';
+        }
+    });
+
+    /* ==============================================
+       التحكم بالحجم الديناميكي
+       ============================================== */
+    const sizeSlider = document.getElementById('sizeSlider');
+    sizeSlider.addEventListener('input', (e) => {
+        document.documentElement.style.setProperty('--scale-factor', e.target.value);
+    });
+
+    /* ==============================================
+       التحكم في إضاءة الشبكة
+       ============================================== */
+    let currentGridBrightnessMultiplier = 1;
+    const gridBrightnessSlider = document.getElementById('gridBrightnessSlider');
+    
+    gridBrightnessSlider.addEventListener('input', (e) => {
+        currentGridBrightnessMultiplier = parseFloat(e.target.value);
+        document.documentElement.style.setProperty('--grid-brightness', currentGridBrightnessMultiplier);
+    });
+
+    /* ==============================================
+       شبكة النيون
+       ============================================== */
+    const canvas = document.getElementById('neonCanvas');
+    const ctx = canvas.getContext('2d');
+    const CELL_SIZE = 48;
+    let cols, rows, cells = [];
+    let scanY = 0;
+    let animId;
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        cols = Math.ceil(canvas.width / CELL_SIZE) + 1;
+        rows = Math.ceil(canvas.height / CELL_SIZE) + 1;
+        initCells();
+    }
+
+    function initCells() {
+        cells = [];
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                cells.push({
+                    x: c * CELL_SIZE,
+                    y: r * CELL_SIZE,
+                    brightness: 0,
+                    target: 0,
+                    decay: 0.985 + Math.random() * 0.008
+                });
+            }
+        }
+    }
+
+    function activateRandom() {
+        const idx = Math.floor(Math.random() * cells.length);
+        if (cells[idx].brightness < 0.2) {
+            cells[idx].target = 0.7 + Math.random() * 0.3;
+        }
+    }
+
+    function drawGrid() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const bm = currentGridBrightnessMultiplier;
+        const rgb = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '0, 255, 136';
+
+        /* 1. خطوط الشبكة */
+        ctx.strokeStyle = `rgba(${rgb}, ${0.22 * bm})`;
+        ctx.lineWidth = 1.2;
+        for (let r = 0; r <= rows; r++) {
+            ctx.beginPath();
+            ctx.moveTo(0, r * CELL_SIZE);
+            ctx.lineTo(canvas.width, r * CELL_SIZE);
+            ctx.stroke();
+        }
+        for (let c = 0; c <= cols; c++) {
+            ctx.beginPath();
+            ctx.moveTo(c * CELL_SIZE, 0);
+            ctx.lineTo(c * CELL_SIZE, canvas.height);
+            ctx.stroke();
+        }
+
+        /* 2. خط المسح الرأسي */
+        scanY = (scanY + 0.8) % (canvas.height + 120);
+
+        const scanGrad = ctx.createLinearGradient(0, scanY - 60, 0, scanY + 60);
+        scanGrad.addColorStop(0, `rgba(${rgb}, 0)`);
+        scanGrad.addColorStop(0.5, `rgba(${rgb}, ${0.25 * bm})`);
+        scanGrad.addColorStop(1, `rgba(${rgb}, 0)`);
+        ctx.fillStyle = scanGrad;
+        ctx.fillRect(0, scanY - 60, canvas.width, 120);
+
+        ctx.strokeStyle = `rgba(${rgb}, ${0.9 * bm})`;
+        ctx.lineWidth = 2.5;
+        ctx.shadowColor = `rgb(${rgb})`;
+        ctx.shadowBlur = 15 * bm;
+        ctx.beginPath();
+        ctx.moveTo(0, scanY);
+        ctx.lineTo(canvas.width, scanY);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        /* 3. الخلايا النشطة */
+        ctx.save();
+        for (let i = 0; i < cells.length; i++) {
+            const cell = cells[i];
+            cell.brightness += (cell.target - cell.brightness) * 0.04;
+            cell.target *= cell.decay;
+
+            if (cell.brightness > 0.01) {
+                const a = cell.brightness * bm;
+                const color = `rgba(${rgb}, ${a})`;
+
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 2;
+                ctx.shadowColor = `rgb(${rgb})`;
+                ctx.shadowBlur = 16 * a;
+                ctx.strokeRect(cell.x + 1.5, cell.y + 1.5, CELL_SIZE - 3, CELL_SIZE - 3);
+
+                ctx.fillStyle = `rgba(${rgb}, ${a * 0.25})`;
+                ctx.fillRect(cell.x + 1.5, cell.y + 1.5, CELL_SIZE - 3, CELL_SIZE - 3);
+            }
+        }
+        ctx.restore();
+
+        if (Math.random() < 0.08) activateRandom();
+
+        animId = requestAnimationFrame(drawGrid);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    drawGrid();
+
+    /* ==============================================
+       تنقل الشرائح
+       ============================================== */
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+
+    const navDotsContainer = document.getElementById('navDots');
+    for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'الانتقال إلى الصفحة ' + (i + 1));
+        dot.onclick = () => goToSlide(i);
+        navDotsContainer.appendChild(dot);
+    }
+
+    function goToSlide(index) {
+        if (index < 0 || index >= totalSlides || index === currentSlide) return;
+        slides[currentSlide].classList.remove('active');
+        slides[index].classList.add('active');
+        currentSlide = index;
+        updateNav();
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+
+    function updateNav() {
+        document.getElementById('btnPrev').disabled = currentSlide === 0;
+        document.getElementById('btnNext').disabled = currentSlide === totalSlides - 1;
+        const dots = navDotsContainer.querySelectorAll('.nav-dot');
+        dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        document.getElementById('pageIndicator').textContent = (currentSlide + 1) + ' / ' + totalSlides;
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); nextSlide(); }
+        else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); prevSlide(); }
+    });
+
+    let touchStartY = 0;
+    document.addEventListener('touchstart', (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+        const dy = touchStartY - e.changedTouches[0].clientY;
+        if (Math.abs(dy) > 50) { dy > 0 ? nextSlide() : prevSlide(); }
+    }, { passive: true });
+
+    /* ==============================================
+       الجزيئات المتحركة
+       ============================================== */
+    function createParticles(containerId, count) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        for (let i = 0; i < count; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDuration = (5 + Math.random() * 7) + 's';
+            p.style.animationDelay = (Math.random() * 8) + 's';
+            const size = (3 + Math.random() * 3) + 'px';
+            p.style.width = size;
+            p.style.height = size;
+            container.appendChild(p);
+        }
+    }
+
+    createParticles('particles', 35);
+    createParticles('particlesThanks', 28);
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        cancelAnimationFrame(animId);
+        document.querySelectorAll('.particle').forEach(p => p.style.animation = 'none');
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            el.style.transition = 'none';
+            el.style.opacity = '1';
+            el.style.transform = 'none';
+        });
+    }
+</script>
+</body>
+</html>
